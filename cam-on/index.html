@@ -63,9 +63,11 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#fff;-webkit-font-s
 #vl .hello{font-size:36px;margin-top:18px}
 #vl .msg{font-size:27px;margin-top:14px;max-width:1360px}
 #vl .msg+.msg{margin-top:10px}
-#vl .closing{font-size:27px;margin-top:16px}
+#vl .sigrow{display:flex;align-items:flex-end;justify-content:space-between;width:1335px;margin-top:20px}
+#vl .closing{font-size:27px}
 #vl .co{font-size:32px;margin-top:2px}
-#vl .sign{font-size:15px;margin-top:12px}
+#vl .sign{font-size:25px;letter-spacing:.26em;padding-bottom:4px;display:flex;align-items:center;gap:20px}
+#vl .sign:before{content:"";width:56px;height:1px;background:#2eb793}
 /* dọc 1480x2100 */
 #vp .logo{left:102px;top:76px;width:250px}
 #vp .col{position:absolute;left:110px;top:300px;width:1260px}
@@ -74,9 +76,11 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#fff;-webkit-font-s
 #vp .hello{font-size:44px;margin-top:70px}
 #vp .msg{font-size:31px;margin-top:26px;max-width:1180px}
 #vp .msg+.msg{margin-top:22px}
-#vp .closing{font-size:31px;margin-top:48px}
+#vp .sigrow{margin-top:48px}
+#vp .closing{font-size:31px}
 #vp .co{font-size:36px;margin-top:8px}
-#vp .sign{font-size:20px;margin-top:52px}
+#vp .sign{font-size:30px;letter-spacing:.26em;margin-top:44px;display:flex;align-items:center;gap:24px}
+#vp .sign:before{display:none}
 </style>
 </head>
 <body>
@@ -90,9 +94,10 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#fff;-webkit-font-s
       <p class="msg">Thay mặt Công ty Luật TNHH Paxlaw, chúng tôi xin gửi lời cảm ơn chân thành và sâu sắc nhất tới Quý vị đã dành thời gian quý báu đến tham dự, gửi hoa và lời chúc mừng nhân dịp Lễ Khai trương của công ty.</p>
       <p class="msg">Sự hiện diện và tình cảm của Quý vị chính là nguồn động viên to lớn, góp phần tạo nên thành công trọn vẹn cho sự kiện và đánh dấu khởi đầu đầy ý nghĩa trên hành trình phát triển của Paxlaw.</p>
       <p class="msg">Rất mong sẽ tiếp tục nhận được sự tin tưởng, đồng hành và kết nối của Quý vị trong thời gian tới. Kính chúc Quý vị sức khỏe, hạnh phúc và thành công!</p>
-      <div class="closing">Trân trọng,</div>
-      <div class="co">Công ty Luật TNHH Paxlaw</div>
-      <div class="sign">Global Mind, Silk Touch</div>
+      <div class="sigrow">
+        <div class="sigl"><div class="closing">Trân trọng,</div><div class="co">Công ty Luật TNHH Paxlaw</div></div>
+        <div class="sign">Global Mind, Silk Touch</div>
+      </div>
     </div>
   </section>
   <section class="card" id="vp" style="background-image:url('../assets/cam-on-port.webp')">
@@ -104,9 +109,10 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#fff;-webkit-font-s
       <p class="msg">Thay mặt Công ty Luật TNHH Paxlaw, chúng tôi xin gửi lời cảm ơn chân thành và sâu sắc nhất tới Quý vị đã dành thời gian quý báu đến tham dự, gửi hoa và lời chúc mừng nhân dịp Lễ Khai trương của công ty.</p>
       <p class="msg">Sự hiện diện và tình cảm của Quý vị chính là nguồn động viên to lớn, góp phần tạo nên thành công trọn vẹn cho sự kiện và đánh dấu khởi đầu đầy ý nghĩa trên hành trình phát triển của Paxlaw.</p>
       <p class="msg">Rất mong sẽ tiếp tục nhận được sự tin tưởng, đồng hành và kết nối của Quý vị trong thời gian tới. Kính chúc Quý vị sức khỏe, hạnh phúc và thành công!</p>
-      <div class="closing">Trân trọng,</div>
-      <div class="co">Công ty Luật TNHH Paxlaw</div>
-      <div class="sign">Global Mind, Silk Touch</div>
+      <div class="sigrow">
+        <div class="sigl"><div class="closing">Trân trọng,</div><div class="co">Công ty Luật TNHH Paxlaw</div></div>
+        <div class="sign">Global Mind, Silk Touch</div>
+      </div>
     </div>
   </section>
 </div>
