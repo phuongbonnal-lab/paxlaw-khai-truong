@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://phuongbonnal-lab.github.io/paxlaw-khai-truong/assets/og-cam-on.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5f2ea">
+<meta name="theme-color" content="#0a3a41">
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <style>
 @font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:200;font-display:swap;src:url('../fonts/be-vietnam-pro-vietnamese-200-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
@@ -32,23 +32,25 @@
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('../fonts/cormorant-garamond-latin-ext-400-italic.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('../fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#f5f2ea;overflow:hidden}
-body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1d6266;-webkit-font-smoothing:antialiased}
+html,body{height:100%;background:#0b3a40;overflow:hidden}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
 #stage{position:absolute;left:50%;top:50%;transform-origin:0 0;opacity:0;transition:opacity .7s ease}
 #stage.ready{opacity:1}
-.card{position:absolute;inset:0;display:none;background-repeat:no-repeat;background-color:#f5f2ea}
+.card{position:absolute;inset:0;display:none;background-repeat:no-repeat;background-size:cover}
 .card.on{display:block}
+#vl{background-position:right center;background-color:#0a3a41}
+#vp{background-position:center bottom;background-color:#164f55}
 .logo{position:absolute;display:block}
-.eyebrow{font-weight:400;letter-spacing:.42em;text-transform:uppercase;color:#1d6266;display:flex;align-items:center;gap:22px}
-.eyebrow:after{content:"";height:1px;background:#1d6266;opacity:.4;flex:0 0 90px}
-.big{font-weight:200;color:#1d6266;line-height:1;letter-spacing:-.02em;white-space:nowrap}
-.to{font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:#5d7a7b}
-.name{font-weight:600;color:#1d6266;line-height:1.15;white-space:nowrap}
-.org{font-weight:400;color:#4b6b6c;line-height:1.5}
+.eyebrow{font-weight:400;letter-spacing:.42em;text-transform:uppercase;color:#8fe3c9;display:flex;align-items:center;gap:22px}
+.eyebrow:after{content:"";height:1px;background:#2eb793;flex:0 0 90px}
+.big{font-weight:200;color:#fff;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.to{font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.name{font-weight:600;color:#fff;line-height:1.15;white-space:nowrap}
+.org{font-weight:300;color:rgba(255,255,255,.82);line-height:1.5}
 .org em{font-style:normal;color:#2eb793;margin:0 .55em}
-.msg{font-weight:300;color:#37575a;line-height:1.75}
-.sign{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:#1d6266;line-height:1.2}
-.foot{font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:#6c8788;position:absolute}
+.msg{font-weight:300;color:rgba(255,255,255,.78);line-height:1.75}
+.sign{font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#8fe3c9;line-height:1.2}
+.foot{font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.5);position:absolute}
 /* ngang 1920x1080 */
 #vl .logo{left:120px;top:84px;width:150px}
 #vl .col{position:absolute;left:120px;top:236px;width:780px}
@@ -58,25 +60,24 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1d6266;-webkit-fon
 #vl .name{font-size:58px;margin-top:16px}
 #vl .org{font-size:23px;margin-top:10px;max-width:760px}
 #vl .msg{font-size:22px;margin-top:40px;max-width:680px}
-#vl .sign{font-size:38px;margin-top:36px}
-#vl .foot{left:120px;top:944px;font-size:12px}
+#vl .sign{font-size:16px;margin-top:40px}
+#vl .foot{left:120px;top:972px;font-size:12px}
 /* dọc 1480x2100 */
-#vp .logo{left:110px;top:104px;width:170px}
-#vp .col{position:absolute;left:110px;top:400px;width:1260px}
+#vp .logo{left:110px;top:96px;width:170px}
+#vp .col{position:absolute;left:110px;top:290px;width:1260px}
 #vp .eyebrow{font-size:19px}
-#vp .big{font-size:262px;margin:44px 0 0 -12px}
-#vp .to{font-size:18px;margin-top:70px}
-#vp .name{font-size:84px;margin-top:20px}
-#vp .org{font-size:32px;margin-top:14px;max-width:1180px}
-#vp .msg{font-size:30px;margin-top:56px;max-width:1080px}
-#vp .sign{font-size:54px;margin-top:50px}
-#vp .foot{left:110px;top:70px;font-size:0;display:none}
+#vp .big{font-size:256px;margin:34px 0 0 -12px}
+#vp .to{font-size:19px;margin-top:56px}
+#vp .name{font-size:84px;margin-top:18px}
+#vp .org{font-size:32px;margin-top:10px;max-width:1180px}
+#vp .msg{font-size:31px;margin-top:44px;max-width:1080px}
+#vp .sign{font-size:22px;margin-top:44px}
 </style>
 </head>
 <body>
 <div id="stage">
   <section class="card" id="vl" style="background-image:url('../assets/cam-on-land.webp')">
-    <img class="logo" src="../assets/logo.png" alt="Paxlaw">
+    <img class="logo" src="../assets/logo-white.png" alt="Paxlaw">
     <div class="col">
       <div class="eyebrow">Thư cảm ơn</div>
       <div class="big">Cảm ơn</div>
@@ -84,12 +85,12 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1d6266;-webkit-fon
       <div class="name" id="name-vl"></div>
       <div class="org" id="org-vl"></div>
       <p class="msg">Sự hiện diện của Quý khách đã làm nên một Lễ khai trương trọn vẹn. Paxlaw xin chân thành cảm ơn, và mong được đồng hành cùng Quý khách trên những chặng đường tiếp theo.</p>
-      <div class="sign">Be Grace, Build Grand.</div>
+      <div class="sign">Be Grace, Build Grand</div>
     </div>
     <div class="foot">Công ty Luật TNHH Paxlaw · 02.12.2026</div>
   </section>
   <section class="card" id="vp" style="background-image:url('../assets/cam-on-port.webp')">
-    <img class="logo" src="../assets/logo.png" alt="Paxlaw">
+    <img class="logo" src="../assets/logo-white.png" alt="Paxlaw">
     <div class="col">
       <div class="eyebrow">Thư cảm ơn</div>
       <div class="big">Cảm ơn</div>
@@ -97,7 +98,7 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1d6266;-webkit-fon
       <div class="name" id="name-vp"></div>
       <div class="org" id="org-vp"></div>
       <p class="msg">Sự hiện diện của Quý khách đã làm nên một Lễ khai trương trọn vẹn. Paxlaw xin chân thành cảm ơn, và mong được đồng hành cùng Quý khách trên những chặng đường tiếp theo.</p>
-      <div class="sign">Be Grace, Build Grand.</div>
+      <div class="sign">Be Grace, Build Grand</div>
     </div>
   </section>
 </div>
@@ -114,7 +115,11 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1d6266;-webkit-fon
       return new TextDecoder('utf-8',{fatal:true}).decode(u);}catch(e){return null;}}
   function readGuest(){
     var h=(location.hash||'').replace(/^#/,''); guest={name:'',title:''};
-    if(h.indexOf('t-')===0){var t=decode(h);
+    if(h.indexOf('n=')===0){            /* link từ Google Sheet: #n=<Họ tên>&t=<Chức danh> (mã hoá %) */
+      h.split('&').forEach(function(kv){var i=kv.indexOf('='),k=kv.slice(0,i),v=kv.slice(i+1);
+        try{v=decodeURIComponent(v.replace(/\+/g,' '));}catch(e){}
+        if(k==='n')guest.name=v.trim(); else if(k==='t')guest.title=v.trim();});}
+    else if(h.indexOf('t-')===0){var t=decode(h);
       if(t){var p=t.split('¦'); guest.name=(p[0]||'').trim(); guest.title=(p[1]||'').trim();}}
     ['vl','vp'].forEach(function(k){
       var n=document.getElementById('name-'+k), o=document.getElementById('org-'+k);
@@ -131,18 +136,14 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#1d6266;-webkit-fon
     var vw=innerWidth, vh=innerHeight;
     var sL=Math.min(vw/1920,vh/1080), sP=Math.min(vw/1480,vh/2100);
     var use=(sL*sL*1920*1080>=sP*sP*1480*2100)?'vl':'vp', d=DIM[use], s=use==='vl'?sL:sP;
-    var W=d.w, H=d.h;
-    if(use==='vl') W=Math.max(1920,vw/s); else H=Math.max(2100,vh/s);   /* màn hình rộng/dài hơn: kéo dài nền giấy, giữ nguyên chữ */
-    var ox=use==='vl'?(W-1920)*0.3:0, oy=use==='vp'?(H-2100)*0.5:0;
+    var W=vw/s, H=vh/s;                       /* nền phủ kín màn hình (cover), chữ giữ nguyên tỉ lệ */
+    var ox=use==='vl'?(W-1920)*0.3:(W-1480)*0.5, oy=use==='vp'?(H-2100)*0.4:(H-1080)*0.5;
     document.getElementById('vl').classList.toggle('on',use==='vl');
     document.getElementById('vp').classList.toggle('on',use==='vp');
     var card=document.getElementById(use);
-    card.style.backgroundSize=d.w+'px '+d.h+'px';
-    card.style.backgroundPosition=use==='vl'?'right top':'center bottom';
     [].forEach.call(card.querySelectorAll('.logo,.col,.foot'),function(e){e.style.transform='translate('+ox+'px,'+oy+'px)';});
     stage.style.width=W+'px'; stage.style.height=H+'px';
     stage.style.transform='scale('+s+') translate(-50%,-50%)';
-    stage.style.left='50%'; stage.style.top='50%';
     fitText(document.getElementById('name-'+use),d.nameMax,d.nameSize,32);
     stage.classList.add('ready');
   }

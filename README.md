@@ -12,7 +12,7 @@ Trang thư mời online: https://phuongbonnal-lab.github.io/paxlaw-khai-truong/
 
 ## Thiệp cảm ơn (sau lễ khai trương)
 Trang: https://phuongbonnal-lab.github.io/paxlaw-khai-truong/cam-on/
-- Link riêng của từng khách: `…/cam-on/#t-<base64url của "Họ tên¦Chức danh">` (tên và chức danh nằm ngay trong link, không có danh sách công khai trong kho).
+- Link riêng của từng khách: `…/cam-on/#n=<Họ tên>&t=<Chức danh>` (mã hoá %, tab "Link cảm ơn" của Sheet tự tạo bằng công thức; dạng cũ `#t-<base64url>` vẫn dùng được).
 - Không kèm mã thì thiệp ghi "Quý Khách hàng & Đối tác".
-- Nền: `assets/cam-on-land.webp` (ngang), `assets/cam-on-port.webp` (dọc). Triết lý thiết kế: `cam-on/design-philosophy.md`.
+- Nền: `assets/cam-on-land.webp` (ngang), `assets/cam-on-port.webp` (dọc), logo âm bản `assets/logo-white.png`.
 - Danh sách link nằm ở tab "Link cảm ơn" của Google Sheet quản lý khách mời.
