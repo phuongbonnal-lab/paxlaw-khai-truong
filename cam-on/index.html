@@ -126,7 +126,7 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#fff;-webkit-font-s
       window[cb]=function(res){
         try{var r=res.table.rows[0]; if(!r)return end(null);
           var v=r.c.map(function(c){return c&&c.v!=null?String(c.v).trim():'';});
-          end(v[0]?{n:v[0],t:v[1]||''}:null);}catch(e){end(null);}};
+          end(v[0]?{name:v[0],title:v[1]||''}:null);}catch(e){end(null);}};
       sc.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?gid='+gid+'&tqx=responseHandler:'+cb+
         '&tq='+encodeURIComponent(q)+'&_='+Date.now();
       sc.onerror=function(){end(null);};
