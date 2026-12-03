@@ -132,17 +132,24 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#fff;-webkit-font-s
       sc.onerror=function(){end(null);};
       t=setTimeout(function(){end(null);},8000);
       document.head.appendChild(sc);});}
-  function lookup(slug){
-    if(CACHE[slug])return Promise.resolve(CACHE[slug]);
-    return Promise.all([gv('102',"select B,C where E ends with '#"+slug+"' limit 1"),
-                        gv('201',"select B,C where E = '"+slug+"' limit 1")])
-      .then(function(x){var g=x[0]||x[1]; if(g)CACHE[slug]=g; return g;});}
+  var fileP=null;
+  function fromFile(slug){
+    if(!fileP)fileP=fetch('guests.json?v=1',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};});
+    return fileP.then(function(g){var x=g[slug];return x&&x.n?{name:x.n,title:x.t||''}:null;});}
+  /* dùng kết quả nào về trước; Google Sheet (mới nhất) về sau thì ghi đè */
+  function lookup(slug,apply){
+    if(CACHE[slug]){apply(CACHE[slug]);return;}
+    var pending=[
+      fromFile(slug),
+      Promise.all([gv('102',"select B,C where E ends with '#"+slug+"' limit 1"),
+                   gv('201',"select B,C where E = '"+slug+"' limit 1")]).then(function(x){return x[0]||x[1];})];
+    pending.forEach(function(p){p.then(function(g){if(g){CACHE[slug]=g;apply(g);}});});}
   function readGuest(){
     var h=(location.hash||'').replace(/^#/,''); guest={name:'',title:''};
     var slug=''; try{slug=decodeURIComponent(h).toLowerCase();}catch(e){}
     if(/^[a-z0-9][a-z0-9-]*$/.test(slug)&&!/^t-/.test(slug)){
       if(CACHE[slug]){guest=CACHE[slug];}
-      else{render(); lookup(slug).then(function(x){if(x&&(location.hash||'').replace(/^#/,'')===h){guest=x;render();}});return;}
+      else{render(); lookup(slug,function(x){if((location.hash||'').replace(/^#/,'')===h){guest=x;render();}});return;}
     }
     render();
   }
