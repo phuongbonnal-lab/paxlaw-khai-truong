@@ -117,8 +117,37 @@ body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:#fff;-webkit-font-s
       var bin=atob(b), u=new Uint8Array(bin.length);
       for(var i=0;i<u.length;i++)u[i]=bin.charCodeAt(i);
       return new TextDecoder('utf-8',{fatal:true}).decode(u);}catch(e){return null;}}
+  /* link gọn: #ceo-pham-van-hung → tra trong Google Sheet (tab "Khách mời" cột E, rồi tab "Link cảm ơn" cột E) */
+  var SHEET_ID='1dwpcENSFR5bEPK5AIgNpcGSyK7OvARrnluwu4ut8S6s', seq=0, CACHE={};
+  function gv(gid,q){
+    return new Promise(function(done){
+      var cb='__paxThanks'+(++seq), sc=document.createElement('script'), t;
+      function end(v){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}sc.remove();done(v);}
+      window[cb]=function(res){
+        try{var r=res.table.rows[0]; if(!r)return end(null);
+          var v=r.c.map(function(c){return c&&c.v!=null?String(c.v).trim():'';});
+          end(v[0]?{n:v[0],t:v[1]||''}:null);}catch(e){end(null);}};
+      sc.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?gid='+gid+'&tqx=responseHandler:'+cb+
+        '&tq='+encodeURIComponent(q)+'&_='+Date.now();
+      sc.onerror=function(){end(null);};
+      t=setTimeout(function(){end(null);},8000);
+      document.head.appendChild(sc);});}
+  function lookup(slug){
+    if(CACHE[slug])return Promise.resolve(CACHE[slug]);
+    return Promise.all([gv('102',"select B,C where E ends with '#"+slug+"' limit 1"),
+                        gv('201',"select B,C where E = '"+slug+"' limit 1")])
+      .then(function(x){var g=x[0]||x[1]; if(g)CACHE[slug]=g; return g;});}
   function readGuest(){
     var h=(location.hash||'').replace(/^#/,''); guest={name:'',title:''};
+    var slug=''; try{slug=decodeURIComponent(h).toLowerCase();}catch(e){}
+    if(/^[a-z0-9][a-z0-9-]*$/.test(slug)&&!/^t-/.test(slug)){
+      if(CACHE[slug]){guest=CACHE[slug];}
+      else{render(); lookup(slug).then(function(x){if(x&&(location.hash||'').replace(/^#/,'')===h){guest=x;render();}});return;}
+    }
+    render();
+  }
+  function render(){
+    var h=(location.hash||'').replace(/^#/,'');
     if(h.indexOf('n=')===0){            /* link từ Google Sheet: #n=<Họ tên>&t=<Chức danh> (mã hoá %) */
       h.split('&').forEach(function(kv){var i=kv.indexOf('='),k=kv.slice(0,i),v=kv.slice(i+1);
         try{v=decodeURIComponent(v.replace(/\+/g,' '));}catch(e){}
