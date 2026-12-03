@@ -9,3 +9,10 @@ Trang thư mời online: https://phuongbonnal-lab.github.io/paxlaw-khai-truong/
   `guests.json` chỉ là bản dự phòng khi không kết nối được Google (tạo bằng `tools/make_links.py`).
 - Link cũ dạng `#k-…` (tạo trong Google Sheet, tab "Khách mời") vẫn dùng được.
 - Xác nhận tham dự được ghi vào Google Form / Google Sheet, khách không cần đăng nhập.
+
+## Thiệp cảm ơn (sau lễ khai trương)
+Trang: https://phuongbonnal-lab.github.io/paxlaw-khai-truong/cam-on/
+- Link riêng của từng khách: `…/cam-on/#t-<base64url của "Họ tên¦Chức danh">` (tên và chức danh nằm ngay trong link, không có danh sách công khai trong kho).
+- Không kèm mã thì thiệp ghi "Quý Khách hàng & Đối tác".
+- Nền: `assets/cam-on-land.webp` (ngang), `assets/cam-on-port.webp` (dọc). Triết lý thiết kế: `cam-on/design-philosophy.md`.
+- Danh sách link nằm ở tab "Link cảm ơn" của Google Sheet quản lý khách mời.
